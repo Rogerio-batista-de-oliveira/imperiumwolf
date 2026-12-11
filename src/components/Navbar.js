@@ -1,7 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Globe, briefcase } from 'lucide-react'; // Importando ícone de maleta para carreira
+import { Globe } from 'lucide-react'; // Importando ícone de maleta para carreira
 
 const Navbar = () => {
   const { t, i18n } = useTranslation();

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Briefcase, Upload, Send, ShieldCheck } from 'lucide-react';
+import { Upload, Send, ShieldCheck } from 'lucide-react';
 
 const Carreira = () => {
   const { t } = useTranslation();

@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ShieldCheck, TrendingUp, BarChart3, Globe2 } from 'lucide-react';
+import { ShieldCheck, TrendingUp, BarChart3 } from 'lucide-react';
 
 const Sobre = () => {
   const { t } = useTranslation();

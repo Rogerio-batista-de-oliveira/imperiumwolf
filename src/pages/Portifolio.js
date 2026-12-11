@@ -1,6 +1,6 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { ExternalLink, Code2, Layers, Globe, Cpu } from 'lucide-react';
+import { Layers, Globe, Cpu } from 'lucide-react';
 
 const Portifolio = () => {
   const { t } = useTranslation();

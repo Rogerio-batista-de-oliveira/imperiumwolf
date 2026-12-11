@@ -1,0 +1,24 @@
+name: Frontend validation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, portfolio/imperiumwolf-improvements]
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    env:
+      CI: 'true'
+      REACT_APP_SUPABASE_URL: https://example.supabase.co
+      REACT_APP_SUPABASE_ANON_KEY: demo-not-a-real-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --watchAll=false --runInBand
+      - run: npm run build
