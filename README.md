@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# Imperium Wolf | Multilingual Business Web Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React · JavaScript · Supabase · React Router · i18next · Tailwind CSS
 
-## Available Scripts
+A multilingual corporate website prototype with service presentation, portfolio pages, contact and recruitment interfaces, and a Supabase-backed lead dashboard.
 
-In the project directory, you can run:
+## Architecture
 
-### `npm start`
+```mermaid
+flowchart LR
+    B[Browser] --> R[React Router]
+    R --> P[Public pages]
+    R --> A[Admin dashboard]
+    A --> S[Supabase Auth]
+    A --> D[(Supabase database)]
+    D -. proposed integration .-> E[Edge Function]
+    E --> N[Discord / Resend]
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Current scope
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Six application routes and shared navigation.
+- Portuguese, Spanish and English translations.
+- Lead dashboard querying the contatos table.
+- Proposed admin authentication and role checks in the portfolio branch.
+- Contact and career forms are UI prototypes; they do not submit applications.
+- Discord and Resend notification function source exists; deployment and triggers are unverified.
 
-### `npm test`
+## Local setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Use Node.js 22 and npm. Full dependency installation and production build are not yet verified.
 
-### `npm run build`
+```bash
+npm ci
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Set REACT_APP_SUPABASE_URL and REACT_APP_SUPABASE_ANON_KEY in a local environment file. Never use a service-role key in the browser. Use an isolated test project with synthetic records.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Security
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+See [security review](docs/security.md) for the proposed admin role and database RLS requirements. Frontend authorization is not sufficient to protect database records. No production policy changes have been applied.
 
-### `npm run eject`
+## Resumen en castellano
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Prototipo web corporativo multilingüe desarrollado con React, JavaScript y Supabase. Incluye navegación, presentación de servicios, interfaces de contacto y selección de personal, y panel de gestión de contactos. La rama de mejoras propone autenticación administrativa y documentación de seguridad.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Roadmap
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Validate build and automated tests.
+- Verify Supabase RLS and Edge Function authorization.
+- Implement secure contact submission and recruitment workflows.
+- Validate accessibility and responsive behavior.
+- Capture a verified demonstration using synthetic data.
