@@ -2,7 +2,7 @@ import { render, screen, fireEvent, act, waitFor } from '@testing-library/react'
 import Admin from './pages/Admin';
 import { supabase } from './supabaseClient';
 
-jest.mock('react-router-dom', () => ({ Link: ({ children }) => children }));
+jest.mock('react-router-dom', () => ({ Link: ({ children }) => children }), { virtual: true });
 jest.mock('./supabaseClient', () => ({
   supabase: {
     auth: { onAuthStateChange: jest.fn(), getUser: jest.fn(), signInWithPassword: jest.fn(), signOut: jest.fn() },
