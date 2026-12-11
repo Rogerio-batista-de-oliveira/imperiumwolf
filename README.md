@@ -28,7 +28,7 @@ flowchart LR
 
 ## Local setup
 
-Use Node.js 22 and npm. The existing Create React App dependency tree uses legacy peer resolution via .npmrc; this is a compatibility workaround, not a dependency upgrade. Full dependency installation and production build are not yet verified.
+Use Node.js 22 and npm. The existing Create React App dependency tree uses legacy peer resolution via .npmrc; this is a compatibility workaround, not a dependency upgrade. Dependency installation, five mocked admin tests and production compilation passed in GitHub Actions. [Verified run](https://github.com/Rogerio-batista-de-oliveira/imperiumwolf/actions/runs/48885447380).
 
 ```bash
 npm ci
@@ -36,6 +36,10 @@ npm start
 ```
 
 Set REACT_APP_SUPABASE_URL and REACT_APP_SUPABASE_ANON_KEY in a local environment file. Never use a service-role key in the browser. Use an isolated test project with synthetic records.
+
+## Automated testing
+
+Run `npm test -- --watchAll=false --runInBand` and `npm run build`. Tests mock Supabase and routing; they do not establish live database authorization.
 
 ## Security
 
@@ -47,7 +51,7 @@ Prototipo web corporativo multilingüe desarrollado con React, JavaScript y Supa
 
 ## Roadmap
 
-- Validate build and automated tests.
+- [x] Validate build and five mocked admin tests.
 - Verify Supabase RLS and Edge Function authorization.
 - Implement secure contact submission and recruitment workflows.
 - Validate accessibility and responsive behavior.
