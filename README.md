@@ -28,7 +28,7 @@ flowchart LR
 
 ## Local setup
 
-Use Node.js 22 and npm. Full dependency installation and production build are not yet verified.
+Use Node.js 22 and npm. The existing Create React App dependency tree uses legacy peer resolution via .npmrc; this is a compatibility workaround, not a dependency upgrade. Full dependency installation and production build are not yet verified.
 
 ```bash
 npm ci
